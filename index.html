@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Theory Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Decision Theory Calculator</h1>
+            <p>Analyze decision problems using Maximax, Maximin, Minimax Regret, EMV, and Hurwicz criteria.</p>
+        </header>
+
+        <main>
+            <!-- Configuration Section -->
+            <section class="card config-section">
+                <h2>1. Configuration</h2>
+                <div class="input-group-row">
+                    <div class="input-wrapper">
+                        <label for="num-alternatives">Number of Alternatives (Rows)</label>
+                        <input type="number" id="num-alternatives" min="2" max="10" value="3">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="num-states">Number of States of Nature (Columns)</label>
+                        <input type="number" id="num-states" min="2" max="10" value="3">
+                    </div>
+                    <button id="btn-generate" class="btn primary">Generate Table</button>
+                </div>
+            </section>
+
+            <!-- Data Entry Section -->
+            <section id="data-section" class="card hidden">
+                <h2>2. Data Entry</h2>
+                <p class="instruction">Enter the payoff values for each scenario. Optionally enter probabilities for Bayes' Criterion.</p>
+                
+                <div class="table-container" id="matrix-container">
+                    <!-- Table will be injected here -->
+                </div>
+
+                <div class="controls-wrapper">
+                    <div class="criterion-select">
+                        <label for="criterion">Decision Criterion</label>
+                        <select id="criterion">
+                            <option value="maximax">Maximax (Optimist)</option>
+                            <option value="maximin">Maximin (Pessimist)</option>
+                            <option value="minimax-regret">Minimax Regret</option>
+                            <option value="bayes">Bayes' (Expected Monetary Value)</option>
+                            <option value="hurwicz">Hurwicz (Realism)</option>
+                        </select>
+                    </div>
+
+                    <div id="hurwicz-inputs" class="input-wrapper hidden">
+                        <label for="alpha">Alpha (α) [0 - 1]</label>
+                        <input type="number" id="alpha" min="0" max="1" step="0.1" value="0.5">
+                    </div>
+
+                    <button id="btn-calculate" class="btn action">Calculate Decision</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="card results-card hidden">
+                <h2>3. Results</h2>
+                <div id="results-content"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Decision Theory Project</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
